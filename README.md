@@ -17,22 +17,19 @@ robots.txt, sitemap.xml
 Lokální náhled: `python3 -m http.server` v kořeni repa a otevřít `http://localhost:8000`.
 Žádné externí CDN ani Google Fonts. Assety mají `?v=` verzi — při změně CSS/JS ji zvedněte (jinak prohlížeče drží starou cache).
 
-## Struktura stránky (texty podle copy decku 10/2026 a úprav 25. 10. 2026)
+## Struktura stránky (stav 9. 12. 2026, pořadí podle FTMO: účty hned po hero)
 
-0. **Hero** — „Přečti graf. Poraz soupeře. Hraj o velké ceny.“ + úvod, „Hraj zdarma. Každý den +100 coins.“ a CTA Vyzkoušet hru vlevo; vpravo dok Areny přichycený k pravému okraji (Denní/Týdenní/Měsíční, výherní bank ♥ | auto, Live pořadí, Pořadí v úrovni — ILUSTRATIVNÍ data v `main.js`). Za panáčky tlumený graf s BREAKOUT/BREAKDOWN (`js/herochart.js`). Na telefonech a tabletech (< 1000 px) je hero obyčejný blok, ne sticky scéna.
-1. **Odměny** (`#odmeny`, panel, který vyjede přes hero) — symboly coin → play → srdíčko → odměny → 3 odměny (`market: true`) + sloupec v mlze, kde poskakují `teasers` → nadpis „Hraj chytře. Sbírej srdíčka. Vyber si odměnu.“ + text vlevo, Coins (`#coins`) vpravo.
-3. **Úrovně** (`#play`) — „Každá úroveň, jiná hra.“ vlevo, vpravo karta Úrovně F → G.O.A.T. (na webu se neříká „rank“).
-4. **Žebříček · Academy · Herní statistiky · Arena** (`#contesty`: `#rank`, `#academy`, `#statistika`) — čtyři karty; ukázky v UI hry: žebříček, seznam modulů Academy, přehled statistik, Arena s odpočty a výhrou.
-4b. **O Clash of Candles** (`#o-nas`) — „Clash of Candles je soutěžní hra…“
-5. **FAQ** (`#faq`) — 7 otázek z copy decku, jeden sloupec.
-6. **Závěrečné CTA = registrace** (`#registrace`) — „Myslíš, že umíš číst graf?“, tlačítko Jdu hrát.
-7. **Patička** (nízká) — vlevo logo, slogan, odkazy; vpravo právní text; „Pravidla hry“ a „Ochrana osobních údajů“ zatím bez URL (doplnit).
+0. **Hero** (`#top`) — „Skutečné výzvy. Skutečné odměny.“, CTA Vybrat účet / Jak to funguje.
+1. **Účty** (`#urovne`) — 5 karet Spark–Supernova (balance, max. odměna za měsíc, cíle fází, limity, odměna, akademie). Blaze předvybraný jako Nejvýhodnější. Data v inline skriptu (`T`).
+2. **Jak to funguje** (`#cesta`) — čtyři kroky od účtu k první odměně + „A pak?“.
+3. **Odměny / Analytik** (`#analytik`) — jak se počítá odměna (90 %, bonus za anotace, 1–5 % účtu, 50 obchodů) a růst účtu.
+4. **Obchod** (`#obchod`) — Breakout, nebo breakdown? + 4 kroky obchodu.
+5. **Přehled ve hře** (`#hra`) — screenshoty Přehled / Výběr účtu.
+6. **Pravidla** (`#pravidla`) — denní a celkový limit, stavy V pořádku / Pozor / Porušení, minima.
+7. **Akademie** (`#akademie`) — zdarma ke každému účtu: formace, úrovně, řízení rizika, simulátor.
+8. **FAQ** (`#faq`) a **závěrečné CTA**, patička.
 
-Rytmus mezer: `--sec` mezi sekcemi (160 px desktop / 96 px mobil), `--in` uvnitř sekce (56/40), `--head` pod nadpisem (32/24) — v `styles.css` (v17). Odstavce mají na desktopu max. 40 % šířky obsahu. Nic se nezarovnává na střed (kromě bloku FAQ) — texty i layout jsou zarovnané doleva (právní text v patičce doprava).
-
-V copy decku se odměnám říká „mince“ — na webu jsou to **srdíčka** (coins = vstup do kola).
-
-Ekonomika na webu: **coins** = palivo (vstup do kola), **srdíčka** = výhry, které se mění na slevu v shopu (`candleValue` Kč za srdíčko — název klíče zůstal). Odměny nejsou za umístění: srdíčka se utratí za cokoli, zbytek se doplatí.
+Pozn.: sekce o coins, srdíčkách, ligách, arénách a rankách z dřívějších verzí na webu už nejsou.
 
 ## SEO
 
