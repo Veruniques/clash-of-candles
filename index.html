@@ -87,7 +87,7 @@ img{max-width:100%}
     <img class="nav__word" src="assets/img/wordmark.svg" alt="Clash of Candles" width="132" height="41">
   </a>
   <nav class="nav__links" aria-label="Hlavní navigace">
-    <a href="#cesta">Jak to funguje</a><a href="#hra">Hra</a><a href="#pravidla">Pravidla</a><a href="#urovne">Úrovně</a><a href="#analytik">Odměny</a><a href="#faq">FAQ</a>
+    <a href="#urovne">Účty</a><a href="#cesta">Jak to funguje</a><a href="#analytik">Odměny</a><a href="#hra">Hra</a><a href="#akademie">Akademie</a><a href="#faq">FAQ</a>
   </nav>
   <a class="btn btn--primary btn--sm" href="#urovne">Vybrat účet</a>
 </header>
@@ -124,6 +124,37 @@ img{max-width:100%}
   </section>
 </div>
 
+
+<style>
+.tiers{background:var(--night2)}
+.tgrid{display:grid;grid-template-columns:repeat(5,minmax(224px,1fr));gap:14px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.tier{scroll-snap-align:start;background:var(--night);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,transform .2s}
+.tier:hover{transform:translateY(-3px)}
+.tier.sel{border-color:var(--arena);box-shadow:0 0 0 1px var(--arena),0 20px 50px rgba(126,240,248,.15)}
+.tier h3{font-size:22px}
+.tier .tag{align-self:flex-start;margin:-6px 0 10px;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#FF8C33,#E6333F);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tier .bal{margin:10px 0 2px;font-size:12px;color:var(--muted)}
+.tier .bal b{display:block;font-size:clamp(24px,2.2vw,30px);font-weight:700;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tier .max{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:rgba(126,240,248,.08);border:1px solid rgba(126,240,248,.18);font-size:12px;color:var(--muted)}
+.tier .max b{display:block;color:var(--arena);font-size:17px;white-space:nowrap}
+.tier dl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
+.fine{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:6px;max-width:80ch}
+.tier .p{font-size:30px;font-weight:800;font-stretch:110%;margin:8px 0 2px}
+.tier dl{margin:16px 0 18px;display:grid;gap:8px;font-size:14px}
+.tier dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
+.tier dt{color:var(--muted)}.tier dd{margin:0;font-weight:600;text-align:right}
+.tier .b{margin-top:auto;width:100%}
+.tier:not(.sel) .b{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+</style>
+<section class="band tiers" id="urovne">
+  <div class="w">
+    <h2>Vyber si velikost účtu.</h2>
+    <p class="lead">Větší účet znamená větší cíle i vyšší odměny, pravidla jsou pro všechny stejná. A když to napoprvé nevyjde, druhý pokus máš do 7 dní o 15 % levněji.</p>
+    <div class="tgrid" id="tgrid"></div>
+    <p class="small" style="margin-top:14px">Limity ztráty platí ve fázi 1, fázi 2 i v roli analytika. Ceny jsou s DPH.</p>
+    <p class="fine">Částky předpokládají zisk 5 % v každém 14denním období a dodržení všech pravidel. Jde o maximum, ne o průměrný výdělek. Odměna jen za období se ziskem aspoň 1 % účtu.</p>
+  </div>
+</section>
 
 <style>
 .tiers-pick{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
@@ -179,6 +210,51 @@ img{max-width:100%}
           <ul><li>Skutečná odměna ze zisku na tvém účtu</li><li>+5 % bonus za označené formace</li><li>Jedna osoba = jeden analytický účet</li></ul></div></div>
     </div>
     <div class="then"><b>A pak?</b><span>Každé 3 měsíce, kdy vyděláváš pravidelně, se ti účet zvětší o 25 % původní velikosti. Za rok je dvojnásobný, a s ním i tvoje odměny.</span></div>
+  </div>
+</section>
+
+<style>
+.an .w>.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:40px}
+.calc,.grow{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
+.calc label{display:block;font-weight:600;margin-top:18px}
+.calc input[type=range]{width:100%;accent-color:var(--arena);height:44px}
+.pay{font-size:clamp(40px,5.5vw,64px);font-weight:800;font-stretch:112%;color:var(--arena);line-height:1;margin:6px 0 4px}
+.tog{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer;min-height:44px}
+.tog input{width:22px;height:22px;accent-color:var(--arena)}
+.calc .rows{margin-top:18px;display:grid;gap:8px;font-size:15px}
+.calc .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
+.calc .rows span:first-child{color:var(--muted)}
+.gbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin:24px 0 8px}
+.gbars div{background:linear-gradient(180deg,var(--arena),rgba(126,240,248,.25));border-radius:10px 10px 4px 4px;position:relative}
+.gbars span{position:absolute;bottom:calc(100% + 6px);left:0;right:0;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
+.glab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:12px;color:var(--muted);text-align:center}
+.grow p{color:var(--muted);margin-top:14px}
+@media(max-width:860px){.an .w>.cols{grid-template-columns:1fr}}
+</style>
+<section class="band an" id="analytik">
+  <div class="w">
+    <h2>Analytik: tvoje analýza, skutečné odměny.</h2>
+    <p class="lead">Po splnění obou fází ověříš totožnost a podepíšeš smlouvu analytika. Dál analyzuješ grafy a u každého obchodu označíš formaci a důvod vstupu. Za každé ziskové 14denní období dostaneš odměnu 90 % ze zisku.</p>
+    <div class="cols">
+      <div class="calc">
+        <h3>Jak se počítá odměna</h3>
+        <div class="pay">90 %</div>
+        <p class="small">zisku na tvém účtu za každé 14denní období</p>
+        <div class="rows">
+          <div><span>Bonus za anotace (aspoň 90 % obchodů)</span><span>+5 % k odměně (90 % → 94,5 %)</span></div>
+          <div><span>Odměna od zisku</span><span>aspoň 1 % účtu</span></div>
+          <div><span>Odměňovaný zisk</span><span>až 5 % účtu</span></div>
+          <div><span>Obchodů za období</span><span>aspoň 50 (max 20 denně)</span></div>
+          <div><span>Zaplacená cena za účet</span><span>vrátíme s první odměnou</span></div>
+        </div>
+      </div>
+      <div class="grow">
+        <h3>Účet, který roste s tebou</h3>
+        <div class="gbars" id="gbars"></div>
+        <div class="glab"><span>Start</span><span>3 měs.</span><span>6 měs.</span><span>9 měs.</span><span>12 měs.</span></div>
+        <p>Navýšení o 25 % původní velikosti přichází nejdřív 3 měsíce po podpisu smlouvy analytika, když máš za poslední 3 měsíce zisk aspoň 10 % a aspoň 2 odměny. Pak znovu, vždy nejdřív po dalších 3 měsících. Limity i odměny se přepočítají z navýšené velikosti účtu. Graf ukazuje nejrychlejší možný růst v prvním roce. Pak účet roste dál, až do 20 000 000 Kč.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -304,80 +380,27 @@ img{max-width:100%}
 </section>
 
 <style>
-.tiers{background:var(--night2)}
-.tgrid{display:grid;grid-template-columns:repeat(5,minmax(224px,1fr));gap:14px;margin-top:40px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
-.tier{scroll-snap-align:start;background:var(--night);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,transform .2s}
-.tier:hover{transform:translateY(-3px)}
-.tier.sel{border-color:var(--arena);box-shadow:0 0 0 1px var(--arena),0 20px 50px rgba(126,240,248,.15)}
-.tier h3{font-size:22px}
-.tier .bal{margin:10px 0 2px;font-size:12px;color:var(--muted)}
-.tier .bal b{display:block;font-size:clamp(24px,2.2vw,30px);font-weight:700;color:#fff;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
-.tier .max{margin:0 0 16px;padding:10px 12px;border-radius:12px;background:rgba(126,240,248,.08);border:1px solid rgba(126,240,248,.18);font-size:12px;color:var(--muted)}
-.tier .max b{display:block;color:var(--arena);font-size:17px;white-space:nowrap}
-.tier dl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
-.fine{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:6px;max-width:80ch}
-.tier .p{font-size:30px;font-weight:800;font-stretch:110%;margin:8px 0 2px}
-.tier dl{margin:16px 0 18px;display:grid;gap:8px;font-size:14px}
-.tier dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
-.tier dt{color:var(--muted)}.tier dd{margin:0;font-weight:600;text-align:right}
-.tier .b{margin-top:auto;width:100%}
-.tier:not(.sel) .b{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
+.acad .w>.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.acard{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px}
+.acard .k{font-size:13px;color:var(--arena);font-weight:600}
+.acard p{color:var(--muted);font-size:15px;margin:0}
+.acad .free{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 16px;border-radius:999px;background:rgba(126,240,248,.1);border:1px solid rgba(126,240,248,.3);color:var(--arena);font-weight:700;font-size:15px}
+@media(max-width:900px){.acad .w>.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.acad .w>.agrid{grid-template-columns:1fr}}
 </style>
-<section class="band tiers" id="urovne">
+<section class="band acad" id="akademie">
   <div class="w">
-    <h2>Vyber si velikost účtu.</h2>
-    <p class="lead">Větší účet znamená větší cíle i vyšší odměny, pravidla jsou pro všechny stejná. A když to napoprvé nevyjde, druhý pokus máš do 7 dní o 15 % levněji.</p>
-    <div class="tgrid" id="tgrid"></div>
-    <p class="small" style="margin-top:14px">Limity ztráty platí ve fázi 1, fázi 2 i v roli analytika. Ceny jsou s DPH.</p>
-    <p class="fine">Částky předpokládají zisk 5 % v každém 14denním období a dodržení všech pravidel. Jde o maximum, ne o průměrný výdělek. Odměna jen za období se ziskem aspoň 1 % účtu.</p>
-  </div>
-</section>
-
-<style>
-.an .w>.cols{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-top:40px}
-.calc,.grow{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
-.calc label{display:block;font-weight:600;margin-top:18px}
-.calc input[type=range]{width:100%;accent-color:var(--arena);height:44px}
-.pay{font-size:clamp(40px,5.5vw,64px);font-weight:800;font-stretch:112%;color:var(--arena);line-height:1;margin:6px 0 4px}
-.tog{display:flex;align-items:center;gap:12px;margin-top:14px;cursor:pointer;min-height:44px}
-.tog input{width:22px;height:22px;accent-color:var(--arena)}
-.calc .rows{margin-top:18px;display:grid;gap:8px;font-size:15px}
-.calc .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
-.calc .rows span:first-child{color:var(--muted)}
-.gbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin:24px 0 8px}
-.gbars div{background:linear-gradient(180deg,var(--arena),rgba(126,240,248,.25));border-radius:10px 10px 4px 4px;position:relative}
-.gbars span{position:absolute;bottom:calc(100% + 6px);left:0;right:0;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
-.glab{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;font-size:12px;color:var(--muted);text-align:center}
-.grow p{color:var(--muted);margin-top:14px}
-@media(max-width:860px){.an .w>.cols{grid-template-columns:1fr}}
-</style>
-<section class="band an" id="analytik">
-  <div class="w">
-    <h2>Analytik: tvoje analýza, skutečné odměny.</h2>
-    <p class="lead">Po splnění obou fází ověříš totožnost a podepíšeš smlouvu analytika. Dál analyzuješ grafy a u každého obchodu označíš formaci a důvod vstupu. Za každé ziskové 14denní období dostaneš odměnu 90 % ze zisku.</p>
-    <div class="cols">
-      <div class="calc">
-        <h3>Jak se počítá odměna</h3>
-        <div class="pay">90 %</div>
-        <p class="small">zisku na tvém účtu za každé 14denní období</p>
-        <div class="rows">
-          <div><span>Bonus za anotace (aspoň 90 % obchodů)</span><span>+5 % k odměně (90 % → 94,5 %)</span></div>
-          <div><span>Odměna od zisku</span><span>+1 % účtu</span></div>
-          <div><span>Odměňovaný zisk</span><span>až 5 % účtu</span></div>
-          <div><span>Obchodů za období</span><span>aspoň 50 (max 20 denně)</span></div>
-          <div><span>Zaplacená cena za účet</span><span>vrátíme s první odměnou</span></div>
-        </div>
-      </div>
-      <div class="grow">
-        <h3>Účet, který roste s tebou</h3>
-        <div class="gbars" id="gbars"></div>
-        <div class="glab"><span>Start</span><span>3 měs.</span><span>6 měs.</span><span>9 měs.</span><span>12 měs.</span></div>
-        <p>Navýšení o 25 % původní velikosti přichází nejdřív 3 měsíce po podpisu smlouvy analytika, když máš za poslední 3 měsíce zisk aspoň 10 % a aspoň 2 odměny. Pak znovu, vždy nejdřív po dalších 3 měsících. Limity i odměny se přepočítají z navýšené velikosti účtu. Graf ukazuje nejrychlejší možný růst v prvním roce. Pak účet roste dál, až do 20 000 000 Kč.</p>
-      </div>
+    <h2>Akademie zdarma ke každému účtu.</h2>
+    <p class="lead">Nemusíš být profík. Než začneš první fázi, projdi si lekce a v simulátoru si všechno vyzkoušej nanečisto. Trénovat můžeš kdykoli a do fází se to nepočítá.</p>
+    <div class="agrid">
+      <div class="acard"><div class="k">Lekce</div><h3>Formace</h3><p>Dvojité dno, vlajka, trojúhelník. Poznáš je dřív, než graf prorazí.</p></div>
+      <div class="acard"><div class="k">Lekce</div><h3>Práce s úrovněmi</h3><p>Podpora, odpor a vlastní úrovně, které si zakreslíš přímo do grafu.</p></div>
+      <div class="acard"><div class="k">Lekce</div><h3>Řízení rizika</h3><p>Kolik nasadit, jak hlídat denní a celkový limit a proč na tom fáze stojí.</p></div>
+      <div class="acard"><div class="k">Trénink</div><h3>Simulátor</h3><p>Obchoduj nanečisto na historických grafech. Nic neriskuješ.</p></div>
     </div>
+    <div class="free">✓ V ceně každého účtu, od Sparku po Supernovu</div>
   </div>
 </section>
-
 
 <style>
 .faqx .w{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,4vw,64px)}
@@ -432,7 +455,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 <footer>
   <div class="w">
     <img src="assets/img/wordmark-light.svg" alt="Clash of Candles">
-    <nav><a href="#cesta">Jak to funguje</a><a href="#pravidla">Pravidla</a><a href="#urovne">Úrovně</a><a href="#analytik">Odměny</a><a href="#faq">FAQ</a><a href="#top">Obchodní podmínky</a><a href="#top">Ochrana osobních údajů</a></nav>
+    <nav><a href="#urovne">Účty</a><a href="#cesta">Jak to funguje</a><a href="#analytik">Odměny</a><a href="#pravidla">Pravidla</a><a href="#akademie">Akademie</a><a href="#faq">FAQ</a><a href="#top">Obchodní podmínky</a><a href="#top">Ochrana osobních údajů</a></nav>
     <p class="legal">Clash of Candles není broker ani investiční služba a nepřijímá vklady. Všechny účty ve fázích i v roli analytika jsou virtuální, s fiktivními penězi nad historickými tržními daty. Obsah webu není investiční doporučení. Odměny analytikům se řídí smlouvou a podmínkami programu. Jen pro osoby starší 18 let. © 2026 Clash of Candles</p>
   </div>
 </footer>
@@ -443,14 +466,14 @@ const T=[{n:'Spark',p:1790,a:2e5,m:20500},{n:'Flame',p:3490,a:4e5,m:41000},{n:'B
 const nf=new Intl.NumberFormat('cs-CZ');
 const kc=n=>nf.format(Math.round(n))+'\u00a0Kč';
 const $=s=>document.querySelector(s);
-let cur=1;
+let cur=2;
 function renderTiers(){
   $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}" data-i="${i}">
-  <h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
+  ${i===2?'<span class="tag">★ Nejvýhodnější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
   <div class="max">Max. odměna za měsíc<b>až ${kc(t.m)}</b></div>
   <dl><div><dt>Cíl fáze 1</dt><dd>+10 % zisk</dd></div><div><dt>Cíl fáze 2</dt><dd>+5 % zisk</dd></div>
   <div><dt>Denní limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−5 %</dd></div><div><dt>Celkový limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−10 %</dd></div>
-  <div><dt>Odměna od zisku<small>analytik</small></dt><dd>+1 %</dd></div><div><dt>Tvůj podíl ze zisku</dt><dd>90 %</dd></div></dl>
+  <div><dt>Odměna od zisku<small>analytik, za 14 dní</small></dt><dd>od 1 %</dd></div><div><dt>Tvůj podíl ze zisku</dt><dd>90 %</dd></div><div><dt>Akademie a simulátor</dt><dd>zdarma</dd></div></dl>
   <a class="b b-arena" href="#top">${kc(t.p)}</a></div>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;renderTiers()}});
