@@ -133,9 +133,10 @@ img{max-width:100%}
 .tier.sel{border-color:var(--arena);box-shadow:0 0 0 1px var(--arena),0 20px 50px rgba(126,240,248,.15)}
 .tier{position:relative;margin-top:0}
 .tgrid{padding-top:128px}
-.tier .masc{position:absolute;left:50%;top:-92px;height:120px;width:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transition:transform .25s}
-.tier .masc--bohac{height:118px;top:-108px}
-.tier:nth-child(3) .masc{height:146px;top:-136px}
+.tier .masc{position:absolute;left:50%;top:-92px;height:120px;width:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.35));transition:transform .25s}
+.tier .masc--bohac{height:118px;top:-92px}
+.tier:nth-child(3) .masc{height:146px;top:-120px}
+.tier.has-masc{padding-top:48px}
 .tier:hover .masc{transform:translateX(-50%) translateY(-4px)}
 .tgrid{margin-top:8px}
 .tier h3{font-size:22px}
@@ -475,7 +476,7 @@ const kc=n=>nf.format(Math.round(n))+'\u00a0Kč';
 const $=s=>document.querySelector(s);
 let cur=2;
 function renderTiers(){
-  $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}" data-i="${i}">
+  $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}${t.img?' has-masc':''}" data-i="${i}">
   ${t.img?`<img class="masc masc--${t.img}" src="assets/img/mascot-${t.img}.webp" alt="" width="318" height="360" decoding="async">`:''}${i===2?'<span class="tag">★ Nejvýhodnější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
   <div class="max">Max. odměna za měsíc<b>až ${kc(t.m)}</b></div>
   <dl><div><dt>Cíl fáze 1</dt><dd>+10 % zisk</dd></div><div><dt>Cíl fáze 2</dt><dd>+5 % zisk</dd></div>
