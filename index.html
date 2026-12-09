@@ -131,6 +131,13 @@ img{max-width:100%}
 .tier{scroll-snap-align:start;background:var(--night);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;cursor:pointer;transition:border-color .2s,transform .2s}
 .tier:hover{transform:translateY(-3px)}
 .tier.sel{border-color:var(--arena);box-shadow:0 0 0 1px var(--arena),0 20px 50px rgba(126,240,248,.15)}
+.tier{position:relative;margin-top:0}
+.tgrid{padding-top:128px}
+.tier .masc{position:absolute;left:50%;top:-92px;height:120px;width:auto;transform:translateX(-50%);pointer-events:none;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45));transition:transform .25s}
+.tier .masc--bohac{height:118px;top:-108px}
+.tier:nth-child(3) .masc{height:146px;top:-136px}
+.tier:hover .masc{transform:translateX(-50%) translateY(-4px)}
+.tgrid{margin-top:8px}
 .tier h3{font-size:22px}
 .tier .tag{align-self:flex-start;margin:-6px 0 10px;padding:5px 12px;border-radius:999px;background:linear-gradient(90deg,#FF8C33,#E6333F);color:#fff;font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .tier .bal{margin:10px 0 2px;font-size:12px;color:var(--muted)}
@@ -462,14 +469,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 
 <script>
 {
-const T=[{n:'Spark',p:1790,a:2e5,m:20500},{n:'Flame',p:3490,a:4e5,m:41000},{n:'Blaze',p:6490,a:8e5,m:82000},{n:'Inferno',p:13990,a:2e6,m:205000},{n:'Supernova',p:26990,a:5e6,m:513000}];
+const T=[{n:'Spark',p:1790,a:2e5,m:20500,img:''},{n:'Flame',p:3490,a:4e5,m:41000,img:''},{n:'Blaze',p:6490,a:8e5,m:82000,img:'skokan'},{n:'Inferno',p:13990,a:2e6,m:205000,img:''},{n:'Supernova',p:26990,a:5e6,m:513000,img:'bohac'}];
 const nf=new Intl.NumberFormat('cs-CZ');
 const kc=n=>nf.format(Math.round(n))+'\u00a0Kč';
 const $=s=>document.querySelector(s);
 let cur=2;
 function renderTiers(){
   $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}" data-i="${i}">
-  ${i===2?'<span class="tag">★ Nejvýhodnější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
+  ${t.img?`<img class="masc masc--${t.img}" src="assets/img/mascot-${t.img}.webp" alt="" width="318" height="360" decoding="async">`:''}${i===2?'<span class="tag">★ Nejvýhodnější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
   <div class="max">Max. odměna za měsíc<b>až ${kc(t.m)}</b></div>
   <dl><div><dt>Cíl fáze 1</dt><dd>+10 % zisk</dd></div><div><dt>Cíl fáze 2</dt><dd>+5 % zisk</dd></div>
   <div><dt>Denní limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−5 %</dd></div><div><dt>Celkový limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−10 %</dd></div>
