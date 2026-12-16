@@ -421,26 +421,97 @@ details p{color:var(--muted);padding:0 0 20px;max-width:64ch}
 .fg{font-size:13px;color:var(--arena);font-weight:600;margin:34px 0 6px}.fg:first-child{margin-top:0}
 .faqx .w>div:first-child{position:sticky;top:96px;align-self:start}
 @media(max-width:860px){.faqx .w{grid-template-columns:1fr}}
+.fnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}.fnav[hidden]{display:none}
+.fnav .pill{display:inline-flex;align-items:center;gap:8px}.fnav i{font-style:normal;font-size:13px;opacity:.65;font-variant-numeric:tabular-nums}
+.fgroup+.fgroup{margin-top:34px}.js .fgroup+.fgroup{margin-top:0}
+.faqx h3.fg{font-size:13px;font-weight:600;letter-spacing:0;margin:0 0 6px}
+details ul{color:var(--muted);margin:0;padding:0 0 20px 20px;max-width:64ch}details li+li{margin-top:6px}
+.ftab{overflow-x:auto;margin:0 0 16px}.ftab table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px;font-variant-numeric:tabular-nums}
+.ftab th,.ftab td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line);color:var(--muted)}
+.ftab thead th,.ftab thead td{border-top:0;color:var(--text);font-weight:600}.ftab td:first-child{color:var(--text);font-weight:600}
+@media(max-width:860px){.faqx .w>div:first-child{position:static}}
 </style>
 <section class="band faqx" id="faq">
   <div class="w">
-    <div><h2>Časté dotazy</h2><p class="lead">Pravidla, odměny a co se stane, když fáze nevyjde.</p></div>
-    <div>
-            <details open><summary>Obchoduju se skutečnými penězi na burze?</summary><p>Ne. Všechny grafy jsou reálné, ale historické, a obchoduješ s fiktivními penězi, ve fázích i jako analytik. Nic neinvestuješ, nemůžeš přijít o víc, než kolik stál tvůj účet, a my nejsme broker.</p></details>
-      <details><summary>Je to hra o štěstí?</summary><p>Ne. Jeden obchod může vyjít i náhodou, ale dvě fáze se stovkami obchodů a přísnými limity ztráty náhodou nesplníš. Rozhoduje, jestli umíš číst graf a řídit riziko.</p></details>
-      <details><summary>Musím umět obchodovat?</summary><p>Nemusíš být profík. V ceně účtu je akademie, kde se naučíš formace, práci s úrovněmi a řízení rizika. Fáze pak ukážou, jestli to zvládáš.</p></details>
-      <details><summary>Dostanu cenu účtu zpátky?</summary><p>Ano, když se staneš analytikem. Cenu ti vrátíme celou s první odměnou. Když fáze nesplníš, cena se nevrací, ale do 7 dní můžeš koupit nový účet o 15 % levněji.</p></details>
-      <details><summary>Jak dlouho fáze trvají?</summary><p>Každá fáze trvá nejméně 3 obchodní dny, obě dohromady tedy nejméně 6. Časový limit není: můžeš obchodovat svým tempem a nikdo tě nehoní. Rozhoduje, jestli dodržíš pravidla, ne jak rychle jsi.</p></details>
-      <details><summary>Jak se počítá denní ztráta?</summary><p>Za den nesmíš ztratit víc než 5 % původní velikosti účtu, počítáno od balance na začátku dne. Příklad: Inferno začne den na 2 060 000 Kč, takže ten den nesmí klesnout pod 1 960 000 Kč. Další den se počítá znovu.</p></details>
-      <details><summary>Co když limit překročím?</summary><p>Účet se zamkne a uvidíš přesně, který limit jsi porušil. Do 7 dní můžeš koupit nový účet o 15 % levněji (Inferno za 11 892 Kč místo 13 990 Kč). Neúspěch je součást tréninku.</p></details>
-      <details><summary>Dostanu za splnění fází peníze?</summary><p>Ne. Fáze jsou ověření, že to umíš. Odměny začínají až v roli analytika.</p></details>
-      <details><summary>Kolik můžu na jeden obchod riskovat?</summary><p>Od 0,25 do 1 % účtu. U Infernu je to 5 000 až 20 000 Kč.</p></details>
-      <details><summary>Za co mi vlastně platíte?</summary><p>Za analýzu. Jako analytik dál obchoduješ s fiktivní balancí a u každého obchodu označíš formaci a důvod vstupu. Za každé ziskové 14denní období dostaneš odměnu 90 % ze zisku.</p></details>
-      <details><summary>Kdy dostanu první peníze?</summary><p>Na konci prvního 14denního období, pokud splníš podmínky odměny. S první odměnou ti vrátíme i celou cenu účtu. Příklad: koupíš účet 1. 1., kvalifikační fáze splníš do 10. 1., smlouvu podepíšeš 12. 1. a první odměnu dostaneš za období do 25. 1. Peníze odesíláme obvykle do 2 pracovních dnů po konci období, nejpozději do 5 pracovních dnů. Na tvém účtu je pak podle banky obvykle do 1–2 dnů.</p></details>
-      <details><summary>Kolik mi musí být?</summary><p>Aspoň 18 let. Bez ověření totožnosti se analytikem nestaneš.</p></details>
+    <div><h2>Časté dotazy</h2><p class="lead">Pravidla, odměny a co se stane, když fáze nevyjde.</p>
+      <div class="fnav" role="group" aria-label="Témata dotazů" hidden><button class="pill" type="button" aria-controls="fq0" aria-pressed="true" data-faq="fq0">Základy<i>6</i></button><button class="pill" type="button" aria-controls="fq1" aria-pressed="false" data-faq="fq1">Účet a nákup<i>6</i></button><button class="pill" type="button" aria-controls="fq2" aria-pressed="false" data-faq="fq2">Fáze 1 a 2<i>11</i></button><button class="pill" type="button" aria-controls="fq3" aria-pressed="false" data-faq="fq3">Obchod<i>6</i></button><button class="pill" type="button" aria-controls="fq4" aria-pressed="false" data-faq="fq4">Analytik a odměny<i>14</i></button><button class="pill" type="button" aria-controls="fq5" aria-pressed="false" data-faq="fq5">Akademie a fair play<i>3</i></button></div></div>
+    <div class="flist">
+      <div class="fgroup" id="fq0">
+        <h3 class="fg">Základy</h3>
+        <details open><summary>Co je Clash of Candles?</summary><p>Program pro lidi, kteří umí číst graf. Na historických grafech určuješ, jestli cena prorazí nahoru, nebo propadne dolů. Ve dvou fázích ukážeš, že to umíš a hlídáš si riziko. Pak se staneš analytikem a za každé ziskové 14denní období dostáváš odměnu 90 % ze zisku.</p></details>
+        <details><summary>Obchoduju se skutečnými penězi na burze?</summary><p>Ne. Všechny grafy jsou historické a obchoduješ s fiktivními penězi, ve fázích i jako analytik. Nic neinvestuješ, nemůžeš přijít o víc, než kolik stál tvůj účet, a my nejsme broker. Skutečné peníze jsou jen cena účtu a odměny analytikům podle smlouvy.</p></details>
+        <details><summary>Je to hra o štěstí?</summary><p>Ne. Jeden obchod může vyjít i náhodou, ale dvě fáze se stovkami obchodů a přísnými limity ztráty náhodou nesplníš. Rozhoduje, jestli umíš číst graf a řídit riziko.</p></details>
+        <details><summary>Proč historické grafy?</summary><p>Aby měli všichni stejné podmínky. Graf neukazuje název trhu ani datum, takže ho nejde dohledat. Výsledek záleží jen na tom, jak ho přečteš.</p></details>
+        <details><summary>Musím umět obchodovat?</summary><p>Nemusíš být profík. V ceně účtu je akademie, kde se naučíš formace, práci s úrovněmi a řízení rizika. Fáze pak ukážou, jestli to zvládáš.</p></details>
+        <details><summary>Kolik mi musí být?</summary><p>Aspoň 18 let. Bez ověření totožnosti se analytikem nestaneš.</p></details>
+      </div>
+      <div class="fgroup" id="fq1">
+        <h3 class="fg">Účet a nákup</h3>
+        <details><summary>Co je v ceně účtu?</summary><p>Účet s fiktivními penězi, obě fáze, akademie, simulátor a nástroje pro analýzu grafu. Za účet platíš jednorázově, žádné předplatné.</p></details>
+        <details><summary>Kolik stojí účty a jak velké jsou?</summary><div class="ftab"><table><thead><tr><th>Účet</th><th>Cena s DPH</th><th>Velikost účtu</th><th>Max. odměna za měsíc</th></tr></thead><tbody><tr><td>Spark</td><td>1 790 Kč</td><td>200 000 Kč</td><td>až 20 500 Kč</td></tr><tr><td>Flame</td><td>3 490 Kč</td><td>400 000 Kč</td><td>až 41 000 Kč</td></tr><tr><td>Blaze</td><td>6 490 Kč</td><td>800 000 Kč</td><td>až 82 000 Kč</td></tr><tr><td>Inferno</td><td>13 990 Kč</td><td>2 000 000 Kč</td><td>až 205 000 Kč</td></tr><tr><td>Supernova</td><td>26 990 Kč</td><td>5 000 000 Kč</td><td>až 513 000 Kč</td></tr></tbody></table></div><p>Max. odměna předpokládá zisk 5 % v každém 14denním období a dodržení všech pravidel. Je to maximum, ne průměrný výdělek.</p></details>
+        <details><summary>Jaký účet si mám vybrat?</summary><p>Pravidla jsou u všech stejná, liší se jen částky. Větší účet znamená vyšší možné odměny, ale i vyšší cenu. Pokud začínáš, vezmi menší účet a vyzkoušej si fáze. Kdo si věří, jde rovnou na Inferno nebo Supernovu.</p></details>
+        <details><summary>Jak zaplatím?</summary><p>Kartou přes platební bránu. Ceny jsou s DPH.</p></details>
+        <details><summary>Dostanu cenu účtu zpátky?</summary><p>Ano, když se staneš analytikem. Cenu ti vrátíme celou s první odměnou. Když fáze nesplníš, cena se nevrací, ale do 7 dní můžeš koupit nový účet o 15 % levněji.</p></details>
+        <details><summary>Můžu mít víc účtů?</summary><p>Koupit si jich můžeš kolik chceš. Analytický účet ale má jedna osoba jen jeden. Když máš aktivní smlouvu analytika a splníš další účet, druhou smlouvu nedostaneš.</p></details>
+      </div>
+      <div class="fgroup" id="fq2">
+        <h3 class="fg">Fáze 1 a 2</h3>
+        <details><summary>Co musím ve fázích splnit?</summary><div class="ftab"><table><thead><tr><td></td><th>Fáze 1 – Kvalifikace</th><th>Fáze 2 – Potvrzení</th></tr></thead><tbody><tr><td>Cíl</td><td>+10 % (Inferno 200 000 Kč)</td><td>+5 % (Inferno 100 000 Kč)</td></tr><tr><td>Denní ztráta</td><td>max 5 % (100 000 Kč)</td><td>max 5 % (100 000 Kč)</td></tr><tr><td>Celková hranice</td><td>nesmíš pod −10 % (1 800 000 Kč)</td><td>nesmíš pod −10 % (1 800 000 Kč)</td></tr><tr><td>Minimum</td><td>100 obchodů a 3 obchodní dny</td><td>100 obchodů a 3 obchodní dny</td></tr><tr><td>Časový limit</td><td>žádný</td><td>žádný</td></tr></tbody></table></div></details>
+        <details><summary>Jak dlouho fáze trvají?</summary><p>Každá fáze trvá nejméně 3 obchodní dny a 100 obchodů, obě dohromady tedy nejméně 6 dní a 200 obchodů. Obchodní den je den, ve kterém uděláš aspoň 10 obchodů. Časový limit není: můžeš obchodovat svým tempem a nikdo tě nehoní. Rozhoduje, jestli dodržíš pravidla, ne jak rychle jsi.</p></details>
+        <details><summary>Co je obchodní den?</summary><p>Den, ve kterém uděláš aspoň 10 obchodů. Den s 5 obchody se do minima 3 dnů nepočítá.</p></details>
+        <details><summary>Musím ve fázi 2 začínat znovu?</summary><p>Ano. Fáze 2 začíná znovu od původní velikosti účtu. Zisk z fáze 1 se nepřenáší.</p></details>
+        <details><summary>Co když dosáhnu cíle dřív než po 100 obchodech?</summary><p>Fáze se splní, až budeš mít i 100 obchodů a 3 obchodní dny. Do té doby obchoduj dál a hlídej si, abys pod cíl zase nespadl.</p></details>
+        <details><summary>Jak se počítá denní ztráta?</summary><p>Za den nesmíš ztratit víc než 5 % původní velikosti účtu, počítané od balance na začátku dne. Příklad: Inferno začne den na 2 060 000 Kč, takže ten den nesmí klesnout pod 1 960 000 Kč. Další den se počítá znovu.</p></details>
+        <details><summary>A celková hranice?</summary><p>Balance nesmí nikdy klesnout pod 90 % původní velikosti účtu (Inferno 1 800 000 Kč). Hranice se neposouvá, ani když jsi v zisku.</p></details>
+        <details><summary>Jak poznám, že se blížím k limitu?</summary><p>Oba limity vidíš v aplikaci pořád, v korunách: kolik dnes ještě smíš ztratit a jak daleko jsi od celkové hranice. Když ti zbývá už jen čtvrtina limitu, aplikace tě upozorní. Příklad Inferno: denní limit je 100 000 Kč. Když dnes proděláš 75 000 Kč, zbývá ti 25 000 Kč a uvidíš varování, že už jeden neúspěšný obchod s rizikem 20 000 Kč tě dostane těsně k hranici.</p></details>
+        <details><summary>Co když limit překročím?</summary><p>Účet se zamkne a uvidíš přesně, který limit a kdy. Do 7 dní můžeš koupit nový účet o 15 % levněji (Inferno za 11 892 Kč místo 13 990 Kč). Neúspěch je součást tréninku.</p></details>
+        <details><summary>Kolikrát to můžu zkusit?</summary><p>Kolikrát chceš. Každý pokus je nový účet.</p></details>
+        <details><summary>Dostanu za splnění fází peníze?</summary><p>Ne. Fáze jsou ověření, že to umíš. Odměny začínají až v roli analytika.</p></details>
+      </div>
+      <div class="fgroup" id="fq3">
+        <h3 class="fg">Obchod</h3>
+        <details><summary>Jak probíhá jeden obchod?</summary><p>Dostaneš graf a dvě hranice, horní a dolní. Určíš, jestli cena prorazí nahoru (breakout – průraz), nebo propadne dolů (breakdown – propad), nastavíš riziko a potvrdíš. Za 3 minuty víš, jestli jsi měl pravdu.</p></details>
+        <details><summary>Co můžu v grafu dělat?</summary><p>Přepínat zobrazení (den, hodiny, minuty), kreslit si vlastní úrovně a hledat formace. Po potvrzení už obchod změnit nejde.</p></details>
+        <details><summary>Kolik můžu na jeden obchod riskovat?</summary><p>Od 0,25 do 1 % účtu. U Infernu je to 5 000 až 20 000 Kč.</p></details>
+        <details><summary>Kolik získám a kolik ztratím?</summary><p>Úspěšný obchod přidá 85 % rizika, neúspěšný ubere celé riziko. Příklad: riskuješ 20 000 Kč, trefa +17 000 Kč, netrefa −20 000 Kč.</p></details>
+        <details><summary>Proč trefa nedá celé riziko?</summary><p>Aby nestačilo trefit se v polovině případů. Kdo chce být v zisku, musí mít víc dobrých rozhodnutí než špatných. To odděluje dovednost od náhody.</p></details>
+        <details><summary>Kolik obchodů můžu udělat denně?</summary><p>Jako analytik nejvýš 20 denně.</p></details>
+      </div>
+      <div class="fgroup" id="fq4">
+        <h3 class="fg">Analytik a odměny</h3>
+        <details><summary>Jak se stanu analytikem?</summary><p>Splníš obě fáze, ověříš totožnost a podepíšeš smlouvu analytika. Pak dostaneš nový účet stejné velikosti a začíná tvé první 14denní období.</p></details>
+        <details><summary>Co budu potřebovat k ověření totožnosti?</summary><p>Doklad totožnosti, selfie a bankovní účet na tvé jméno, kam ti budeme posílat odměny.</p></details>
+        <details><summary>Za co mi vlastně platíte?</summary><p>Za analýzu. Jako analytik dál obchoduješ s fiktivními penězi a u každého obchodu označíš formaci a důvod vstupu. Za každé ziskové 14denní období dostaneš odměnu 90 % ze zisku.</p></details>
+        <details><summary>Co je anotace a jak dlouho trvá?</summary><p>Po výběru směru jedním klikem vybereš formaci (např. dvojité dno) a důvod vstupu (např. odraz od podpory). Zabere to pár vteřin. Když máš anotovaných aspoň 90 % obchodů v období, dostaneš bonus +5 % k odměně.</p></details>
+        <details><summary>Jak se počítá odměna?</summary><p>Zisk za období × 90 %, s bonusem za anotace × 1,05. Příklad Inferno: zisk 60 000 Kč → 54 000 Kč, s bonusem 56 700 Kč.</p></details>
+        <details><summary>Od kolika a do kolika dostanu odměnu?</summary><p>Odměnu dostaneš už od zisku 1 % účtu a můžeš získat až 94,5 % ze zisku 5 % účtu za každé 14denní období. U Infernu to znamená odměnu od zisku 20 000 Kč až po 94 500 Kč každých 14 dní, tedy až 205 000 Kč měsíčně. Stačí v období udělat aspoň 50 obchodů. Zisk nad 5 % účtu se do odměny nepočítá.</p></details>
+        <details><summary>Kdy dostanu první peníze?</summary><p>Na konci prvního 14denního období, pokud splníš podmínky odměny. S první odměnou ti vrátíme i celou cenu účtu. Příklad: koupíš účet 1. 1., fáze splníš do 10. 1., smlouvu podepíšeš 12. 1. a první odměnu dostaneš za období do 25. 1. Peníze odesíláme obvykle do 2 pracovních dnů po konci období, nejpozději do 5 pracovních dnů. Na tvém účtu je pak podle banky obvykle do 1–2 dnů.</p></details>
+        <details><summary>Co když budu v období ve ztrátě?</summary><p>Odměna za toto období nebude a ztráta se přenáší. V dalším období ji musíš nejdřív dohnat, teprve pak máš zisk. Po každé vyplacené odměně se účet vrací na původní velikost.</p></details>
+        <details><summary>Co když nesplním 50 obchodů?</summary><p>Odměna se odloží do dalšího období. Zisk ti nepropadne a strop se pak počítá za obě období dohromady.</p></details>
+        <details><summary>Co když jako analytik poruším limit ztráty?</summary><p>Smlouva končí a zisk, který ještě nebyl vyplacen, propadá. Odměny, které už jsi dostal, zůstávají tvoje. Můžeš začít znovu s novým účtem.</p></details>
+        <details><summary>Co když přestanu obchodovat?</summary><p>Po 14 a 25 dnech bez obchodu tě upozorníme. Po 30 dnech bez obchodu smlouva analytika končí.</p></details>
+        <details><summary>Může mi účet růst?</summary><p>Ano. Nejdřív 3 měsíce po podpisu smlouvy, když máš za poslední 3 měsíce zisk aspoň 10 % a aspoň 2 odměny, ti účet zvětšíme o 25 % původní velikosti. Pak znovu, vždy nejdřív po dalších 3 měsících. Inferno může mít za rok 4 000 000 Kč a s ním i dvojnásobnou možnou odměnu. Účet roste až do 20 000 000 Kč.</p></details>
+        <details><summary>Co když mám po 3 měsících jen 9 %?</summary><p>Nic neztrácíš. Při každé další odměně se znovu spočítají poslední 3 měsíce, a jakmile budeš na 10 %, účet se zvětší.</p></details>
+        <details><summary>Musím odměnu danit?</summary><p>Odměna je tvůj příjem a zdanění si řešíš sám podle svých poměrů. Když si nevíš rady, zeptej se daňového poradce.</p></details>
+      </div>
+      <div class="fgroup" id="fq5">
+        <h3 class="fg">Akademie a fair play</h3>
+        <details><summary>Co najdu v akademii?</summary><p>Lekce o formacích, úrovních a řízení rizika a tréninkový simulátor. Můžeš v ní trénovat kdykoli, nic tě to nestojí a do fází se to nepočítá.</p></details>
+        <details><summary>Co je zakázané?</summary><ul><li>Programy a boti, kteří obchodují za tebe.</li><li>Obchodování za někoho jiného nebo půjčení účtu.</li><li>Obchodování proti sobě na více účtech (na jednom nahoru, na druhém dolů).</li><li>Ověření totožnosti cizím dokladem.</li></ul><p>Za porušení končí všechny účty dotčené osoby a nevyplacené odměny propadají.</p></details>
+        <details><summary>Proč chcete ověřit moji totožnost?</summary><p>Abychom věděli, komu posíláme odměny, a aby měl každý jen jeden analytický účet. Ve fázích ověření nepotřebuješ.</p></details>
+      </div>
     </div>
   </div>
 </section>
+<script>
+{
+/* FAQ topics: without JS every topic is listed; hidden="until-found" keeps them searchable in the page */
+const nav=document.querySelector('.fnav'),bs=[...nav.querySelectorAll('[data-faq]')];
+const show=id=>bs.forEach(b=>{const on=b.dataset.faq===id,g=document.getElementById(b.dataset.faq);b.setAttribute('aria-pressed',on);if(on)g.removeAttribute('hidden');else g.setAttribute('hidden','until-found')});
+nav.hidden=false;show('fq0');
+bs.forEach(b=>{b.addEventListener('click',()=>show(b.dataset.faq));document.getElementById(b.dataset.faq).addEventListener('beforematch',()=>show(b.dataset.faq))});
+}
+</script>
 
 <style>
 .finalx{background:radial-gradient(100% 120% at 50% 0%,var(--arena-hi),var(--arena) 55%,var(--arena-lo));color:var(--ink);text-align:center}
