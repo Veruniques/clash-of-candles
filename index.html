@@ -414,7 +414,8 @@ img{max-width:100%}
 </section>
 
 <style>
-.acad .w>.agrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
+.atop{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.aic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:rgba(126,240,248,.1);border:1px solid rgba(126,240,248,.3);color:var(--arena)}
+.acad .w>.agrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 .acard{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:8px}
 .acard .k{font-size:13px;color:var(--arena);font-weight:600}
 .acard p{color:var(--muted);font-size:15px;margin:0}
@@ -425,12 +426,14 @@ img{max-width:100%}
 <section class="band acad" id="akademie">
   <div class="w">
     <h2>Akademie zdarma ke každému účtu.</h2>
-    <p class="lead">Nemusíš být profík. Než začneš první fázi, projdi si lekce a v simulátoru si všechno vyzkoušej nanečisto. Trénovat můžeš kdykoli a do fází se to nepočítá.</p>
+    <p class="lead">Nemusíš být profík. Projdi šest modulů od základů po strategii, každý uzavřeš testem. V simulátoru si pak všechno vyzkoušíš nanečisto, kdykoli a bez vlivu na challenge.</p>
     <div class="agrid">
-      <div class="acard"><div class="k">Lekce</div><h3>Formace</h3><p>Dvojité dno, vlajka, trojúhelník. Poznáš je dřív, než graf prorazí.</p></div>
-      <div class="acard"><div class="k">Lekce</div><h3>Práce s úrovněmi</h3><p>Podpora, odpor a vlastní úrovně, které si zakreslíš přímo do grafu.</p></div>
-      <div class="acard"><div class="k">Lekce</div><h3>Řízení rizika</h3><p>Kolik nasadit, jak hlídat denní a celkový limit a proč na tom fáze stojí.</p></div>
-      <div class="acard"><div class="k">Trénink</div><h3>Simulátor</h3><p>Obchoduj nanečisto na historických grafech. Nic neriskuješ.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l5.5-3.5z"/></svg></span><span class="k">Modul 1</span></div><h3>Start</h3><p>Seznámení s aplikací: přehled, aktivity a tvůj účet.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v3M7 15v5M17 3v5M17 16v4"/><rect x="4.5" y="7" width="5" height="8" rx="1"/><rect x="14.5" y="8" width="5" height="8" rx="1"/></svg></span><span class="k">Modul 2</span></div><h3>Hra</h3><p>Práce s grafem, časové rámce, nástroje a zadání obchodu.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.500-.5 6.500 0 8.500 1.500 2-1.500 5-2 8.500-1.500V5C17 4.500 14 5 12 6.500zM12 6.500v13"/></svg></span><span class="k">Modul 3</span></div><h3>Znalosti</h3><p>Technická analýza, typy grafů, objem, geometrie a sentiment trhu.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20v-3H7a2 2 0 0 1-2-2v-2.500L3.500 12 5 9a7 7 0 1 1 11.500 6.500V20"/><path d="M9.500 9.500a2.500 2.500 0 1 1 2.500 2.500v1.500"/></svg></span><span class="k">Modul 4</span></div><h3>Psychologie</h3><p>Strach, chamtivost, netrpělivost. A jak u toho řídit riziko.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></span><span class="k">Modul 5</span></div><h3>Strategie</h3><p>Co je výhoda a co jen názor. Setup, signál a kontext trhu.</p></div>
+      <div class="acard"><div class="atop"><span class="aic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1a4 4 0 0 0 3.500 4M17 6h3v1a4 4 0 0 1-3.500 4M12 15v4M8 20h8"/></svg></span><span class="k">Modul 6</span></div><h3>Sláva</h3><p>Žebříček, úkoly, odměny a avatary.</p></div>
     </div>
     <div class="free">✓ V ceně každého účtu, od Trialu po Supernovu</div>
   </div>
@@ -603,12 +606,12 @@ h3{font-weight:700;letter-spacing:-.01em}
 .finalx::after{display:none}
 
 /* glass cards with gradient hairline + cursor spotlight */
-.card,.rule,.calc,.grow,.notes li,.tier,.then,.rst{position:relative;background:linear-gradient(180deg,rgba(13,52,68,.55),rgba(5,28,39,.55));border:1px solid var(--line);
+.card,.rule,.calc,.grow,.notes li,.tier,.then,.rst,.acard{position:relative;background:linear-gradient(180deg,rgba(13,52,68,.55),rgba(5,28,39,.55));border:1px solid var(--line);
   box-shadow:inset 0 1px 0 rgba(210,252,254,.08),0 20px 40px -24px rgba(0,0,0,.6);transition:transform .5s var(--ease),border-color .4s,box-shadow .5s var(--ease)}
 .card::after,.rule::after,.tier::after,.calc::after,.grow::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;
   background:radial-gradient(320px circle at var(--mx,50%) var(--my,0%),rgba(126,240,248,.12),transparent 60%)}
 .card:hover::after,.rule:hover::after,.tier:hover::after,.calc:hover::after,.grow:hover::after{opacity:1}
-.card:hover,.tier:hover,.notes li:hover{transform:translateY(-4px);border-color:rgba(126,240,248,.35);box-shadow:inset 0 1px 0 rgba(210,252,254,.12),0 30px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(126,240,248,.08)}
+.card:hover,.tier:hover,.notes li:hover,.acard:hover{transform:translateY(-4px);border-color:rgba(126,240,248,.35);box-shadow:inset 0 1px 0 rgba(210,252,254,.12),0 30px 60px -28px rgba(0,0,0,.7),0 0 0 1px rgba(126,240,248,.08)}
 .s4 .card{background:linear-gradient(180deg,rgba(126,240,248,.16),rgba(126,240,248,.03));border-color:rgba(126,240,248,.4)}
 .card .k{font-size:12px;letter-spacing:.02em;color:var(--arena);opacity:.9}
 .card .big,.rule .big,.pay,.tier .p{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
@@ -695,7 +698,7 @@ footer nav a:hover::after,.nav__links a:hover::after{transform:scaleX(1)}
 const root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 if(!reduce&&'IntersectionObserver' in window){
   root.classList.add('rv');
-  const groups=['.band h2','.band .lead','.step','.then','.howtox li','.play','.inside .head .tabs','.pane .shot','.notes li','.rule','.rst','.mins','.tier','.calc','.grow','.faqx details','.finalx p','.finalx .ctas'];
+  const groups=['.band h2','.band .lead','.step','.then','.howtox li','.play','.inside .head .tabs','.pane .shot','.notes li','.rule','.rst','.mins','.acard','.tier','.calc','.grow','.faqx details','.finalx p','.finalx .ctas'];
   document.querySelectorAll(groups.join(',')).forEach(el=>{
     el.setAttribute('data-r','');
     const sib=[...el.parentElement.children].filter(x=>x.matches(groups.join(',')));
