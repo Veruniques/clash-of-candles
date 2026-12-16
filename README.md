@@ -20,7 +20,7 @@ Lokální náhled: `python3 -m http.server` v kořeni repa a otevřít `http://l
 ## Struktura stránky (stav 9. 12. 2026, pořadí podle FTMO: účty hned po hero)
 
 0. **Hero** (`#top`) — „Skutečné výzvy. Skutečné odměny.“, CTA Vybrat účet / Jak to funguje.
-1. **Účty** (`#urovne`) — 6 karet Trial–Supernova (balance, max. odměna za měsíc, cíle fází, limity, odměna, akademie). Blaze předvybraný jako Nejkupovanější. Data v inline skriptu (`T`).
+1. **Účty** (`#urovne`) — 6 karet Trial–Supernova (balance, max. odměna za měsíc, cíle fází, limity, odměna, akademie). Blaze předvybraný jako Nejoblíbenější, barvy úrovní (`c`) stejné jako v appce. Data v inline skriptu (`T`).
 2. **Jak to funguje** (`#cesta`) — čtyři kroky od účtu k první odměně + „A pak?“.
 3. **Odměny / Analytik** (`#analytik`) — jak se počítá odměna (90 %, bonus za anotace, 1–5 % účtu, 50 obchodů) a růst účtu.
 4. **Obchod** (`#obchod`) — Breakout, nebo breakdown? + 4 kroky obchodu.
