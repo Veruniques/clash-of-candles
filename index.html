@@ -148,16 +148,18 @@ img{max-width:100%}
 .tier dl small{display:block;font-size:11px;color:var(--muted);font-weight:400}
 .fine{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:6px;max-width:80ch}
 .tier .p{font-size:30px;font-weight:800;font-stretch:110%;margin:8px 0 2px}
-.tier dl{margin:16px 0 18px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px}
+.tier dl{margin:16px 0 26px;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:14px}
 .tier dl div{display:flex;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:8px}
 .tier dt{color:var(--muted)}.tier dd{margin:0;font-weight:600;text-align:right;flex:none}
-.tier .b{margin-top:auto;width:100%}
+.tier .price{margin-top:auto;padding-top:22px;border-top:1px solid var(--line)}.tier .price .b{width:100%;font-size:19px;min-height:52px}
+.tier::before{content:"";position:absolute;left:14px;right:14px;top:-1px;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
+.tier h3{display:flex;align-items:center;gap:8px}.tier h3::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
 .tier:not(.sel) .b{background:transparent;color:var(--text);box-shadow:inset 0 0 0 1px var(--line)}
 </style>
 <section class="band tiers" id="urovne">
   <div class="w">
     <h2>Vyber si velikost účtu.</h2>
-    <p class="lead">Větší účet znamená větší cíle i vyšší odměny, pravidla jsou pro všechny stejná. A když to napoprvé nevyjde, druhý pokus máš do 7 dní o 15 % levněji.</p>
+    <p class="lead">Větší účet znamená větší cíle i vyšší odměny, pravidla jsou pro všechny stejná. A když to napoprvé nevyjde, do 7 dní od ukončení challenge máš nový pokus o 15 % levněji.</p>
     <div class="tgrid" id="tgrid"></div>
     <p class="small" style="margin-top:14px">Limity ztráty platí ve fázi 1, fázi 2 i v roli analytika. Ceny jsou s DPH.</p>
     <p class="fine">Částky předpokládají zisk 5 % v každém 14denním období a dodržení všech pravidel. Jde o maximum, ne o průměrný výdělek. Odměna jen za období se ziskem aspoň 1 % účtu.</p>
@@ -194,28 +196,45 @@ img{max-width:100%}
 .tl li.pay b{color:var(--arena)}
 @media(max-width:980px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.rise{height:150px}.tl ol{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:20px}}
 @media(max-width:600px){.path{grid-template-columns:1fr;gap:0}.step{flex-direction:row;gap:14px;align-items:stretch}.rise{height:auto;width:46px;flex:none;align-items:center}.rise::before{left:50%;right:auto;top:0;bottom:0;width:1px;height:auto}.candle{height:56px!important;width:22px}.candle::before{top:-14px;height:14px}.candle::after{bottom:-10px;height:10px}.s4 .candle{display:block}.s4 .rise img{display:none}.card{margin-bottom:14px}.tl ol{grid-template-columns:1fr;row-gap:0}.tl li{border-top:0;border-left:2px solid var(--line);padding:0 0 16px 20px}.tl li::before{top:4px;left:-7px}}
+/* challenge = two phases in one frame, analyst = gold */
+.path{column-gap:36px;margin-top:72px}
+.chal{grid-column:span 2;display:grid;grid-template-columns:subgrid;position:relative}
+.s4{position:relative;--gold:#F5C442}
+.chal::before,.s4::before{content:"";position:absolute;inset:-18px -12px -12px;border-radius:28px;border:1px solid rgba(126,240,248,.45);background:rgba(126,240,248,.05);z-index:-1}
+.s4::before{border-color:rgba(245,196,66,.55);background:rgba(245,196,66,.05)}
+.plab{position:absolute;top:-18px;left:50%;translate:-50% -50%;z-index:1;padding:6px 16px;border-radius:999px;background:var(--arena);color:var(--ink);font-size:14px;font-weight:800;white-space:nowrap}
+.s4 .plab{background:#F5C442}
+.s4 .candle{background:linear-gradient(90deg,#D9A21B,#F5C442 45%,#FDEEB5)}.s4 .candle::before,.s4 .candle::after{background:#F5C442}
+.path .s4 .card{background:linear-gradient(180deg,rgba(245,196,66,.14),rgba(245,196,66,.03));border-color:rgba(245,196,66,.45)}
+.path .s4 .card .k,.path .s4 .card .big .kc{color:#F5C442}.path .s4 .card li::before{background:#F5C442}
+.card .big .small{display:block;margin-top:8px;font-size:15px;font-weight:500;font-stretch:100%;letter-spacing:0;line-height:1.4}
+.then{margin-top:44px}
+@media(max-width:980px){.path{row-gap:56px}.s1,.chal,.s4{grid-column:1/-1}}
+@media(max-width:600px){.path{margin-top:40px;row-gap:0}.chal,.s4{margin:34px 0 14px}.chal{grid-template-columns:minmax(0,1fr)}.chal::before,.s4::before{inset:-20px -8px -8px}.chal .step:last-child .card,.s4 .card{margin-bottom:0}.plab{top:-20px}}
 </style>
 <section class="band" id="cesta">
   <div class="w">
     <h2>Čtyři kroky od účtu k první odměně.</h2>
-    <p class="lead">Za účet zaplatíš jednorázově. Čekají tě dvě fáze, ve kterých ukážeš, že umíš vydělávat. Pak se staneš analytikem a za dobrou analýzu dostaneš odměnu.</p>
+    <p class="lead">Za účet zaplatíš jednorázově. Čekají tě dvě fáze (challenge), ve kterých ukážeš, že umíš vydělávat. Pak se staneš analytikem a za dobrou analýzu dostaneš odměnu.</p>
     <div class="path">
       <div class="step s1"><div class="rise"><div class="candle"></div></div>
         <div class="card"><div class="k">Krok 1 · Účet</div><h3>Koupíš účet</h3>
           <div class="big kc">od 490 Kč</div>
           <ul><li>6 velikostí účtu</li><li>100 % platby za tvůj účet se ti vrátí při dosažení první odměny</li></ul></div></div>
+      <div class="chal"><span class="plab">Challenge</span>
       <div class="step s2"><div class="rise"><div class="candle"></div></div>
-        <div class="card"><div class="k">Krok 2 · Fáze 1 ze 2</div><h3>Kvalifikace</h3>
+        <div class="card"><div class="k">Krok 2 · Challenge, fáze 1</div><h3>Kvalifikace</h3>
           <div class="big kc">+10 % zisk</div>
-          <ul><li>Denní ztráta max −5 % účtu</li><li>Celková ztráta max −10 % účtu</li><li>Aspoň 100 obchodů a 3 obchodní dny. Časový limit není.</li></ul></div></div>
+          <ul><li>Denní ztráta max −5 %</li><li>Celková ztráta max −10 %</li><li>Aspoň 100 obchodů a 3 obchodní dny. Časový limit není.</li></ul></div></div>
       <div class="step s3"><div class="rise"><div class="candle"></div></div>
-        <div class="card"><div class="k">Krok 3 · Fáze 2 ze 2</div><h3>Potvrzení</h3>
+        <div class="card"><div class="k">Krok 3 · Challenge, fáze 2</div><h3>Potvrzení</h3>
           <div class="big kc">+5 % zisk</div>
-          <ul><li>Začínáš znovu od původní velikosti účtu</li><li>Stejné limity, stejné minimum obchodů</li><li>Za splnění fází se nic nevyplácí, odměny začínají až v roli analytika</li></ul></div></div>
-      <div class="step s4"><div class="rise"><div class="candle"></div></div>
+          <ul><li>Začínáš znovu od původní velikosti účtu</li><li>Stejné limity ztráty, stejné minimum obchodů</li><li>Za splnění fází se nic nevyplácí, odměny začínají až v roli analytika</li></ul></div></div>
+      </div>
+      <div class="step s4"><span class="plab">Analytik</span><div class="rise"><div class="candle"></div></div>
         <div class="card"><div class="k">Krok 4 · Analytik</div><h3>Ověření, smlouva, odměny</h3>
-          <div class="big"><span class="kc">90 %</span> <span class="small kc">zisku jako odměna každých 14 dní</span></div>
-          <ul><li>Skutečná odměna ze zisku na tvém účtu</li><li>+5 % bonus za označené formace</li><li>Jedna osoba = jeden analytický účet</li></ul></div></div>
+          <div class="big"><span class="kc">90 %</span> <span class="small">zisku jako odměna každých 14 dní</span></div>
+          <ul><li>Skutečná odměna ze zisku</li><li>Jedna osoba = jeden analytický účet</li></ul></div></div>
     </div>
     <div class="then"><b>A pak?</b><span>Každé 3 měsíce, kdy vyděláváš pravidelně, se ti účet zvětší o 25 % původní velikosti. Za rok je dvojnásobný, a s ním i tvoje odměny.</span></div>
   </div>
@@ -231,7 +250,7 @@ img{max-width:100%}
 .tog input{width:22px;height:22px;accent-color:var(--arena)}
 .calc .rows{margin-top:18px;display:grid;gap:8px;font-size:15px}
 .calc .rows div{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px}
-.calc .rows span:first-child{color:var(--muted)}
+.calc .rows span:first-child{color:var(--muted)}.calc .rows span:last-child{text-align:right}.calc .rows small{display:block;font-size:12.5px;opacity:.85}
 .gbars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:end;height:200px;margin:24px 0 8px}
 .gbars div{background:linear-gradient(180deg,var(--arena),rgba(126,240,248,.25));border-radius:10px 10px 4px 4px;position:relative}
 .gbars span{position:absolute;bottom:calc(100% + 6px);left:0;right:0;text-align:center;font-size:12px;font-weight:700;white-space:nowrap}
@@ -249,9 +268,8 @@ img{max-width:100%}
         <div class="pay">90 %</div>
         <p class="small">zisku na tvém účtu za každé 14denní období</p>
         <div class="rows">
-          <div><span>Bonus za anotace (aspoň 90 % obchodů)</span><span>+5 % k odměně (90 % → 94,5 %)</span></div>
-          <div><span>Odměna od zisku</span><span>aspoň 1 % účtu</span></div>
-          <div><span>Odměňovaný zisk</span><span>až 5 % účtu</span></div>
+          <div><span>Odměnu dostaneš</span><span>už při zisku 1 % a více</span></div>
+          <div><span>Odměňovaný zisk každých 14 dní</span><span>až 5 %<small>z velikosti účtu</small></span></div>
           <div><span>Obchodů za období</span><span>aspoň 50 (max 20 denně)</span></div>
           <div><span>Zaplacená cena za účet</span><span>vrátíme s první odměnou</span></div>
         </div>
@@ -341,7 +359,7 @@ img{max-width:100%}
         <li><b>Žebříček</b><span>Šplhej nahoru a sleduj TOP 10.</span></li></ul>
     </div></div>
     <div class="pane" id="p2" hidden><div class="cols">
-      <div class="shot"><img src="assets/img/app-ucty.webp?v=2" width="1250" height="1345" loading="lazy" alt="Obrazovka výběru velikosti účtu ve hře"></div>
+      <div class="shot"><img src="assets/img/app-ucty.webp?v=3" width="1250" height="1345" loading="lazy" alt="Obrazovka výběru velikosti účtu ve hře"></div>
       <ul class="notes"><li><b>Šest velikostí</b><span>Trial až Supernova. Větší účet, větší cíl, pravidla stejná.</span></li>
         <li><b>Všechno v jedné tabulce</b><span>Cena, velikost účtu, cíle fází a limity ztráty.</span></li>
         <li><b>Platba kartou</b><span>Přes platební bránu, ceny s DPH.</span></li></ul>
@@ -351,9 +369,9 @@ img{max-width:100%}
 </section>
 
 <style>
-.rules .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:40px}
-.rule{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,3vw,32px)}
-.rule .big{font-size:clamp(28px,3.4vw,42px);font-weight:800;font-stretch:110%;margin:10px 0 6px}
+.rules .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}.rule small{display:block;margin-top:10px;font-size:13px;color:var(--muted)}.rule .meter{margin-top:auto;padding-top:22px}
+.rule{background:var(--night2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:flex;flex-direction:column}
+.rule .big{font-size:clamp(28px,2.7vw,36px);font-weight:800;font-stretch:110%;margin:10px 0 6px}
 .rule p{color:var(--muted)}.rule p b{color:var(--text)}
 .meter{margin-top:22px}
 .meter .track{display:grid;grid-template-columns:75fr 25fr;height:12px;border-radius:12px;overflow:hidden}
@@ -364,19 +382,27 @@ img{max-width:100%}
 .rst span{color:var(--muted)}
 .mins{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 .mins span{border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-size:15px}
-@media(max-width:760px){.rules .grid{grid-template-columns:1fr}.states{grid-template-columns:1fr}}
+@media(max-width:1080px){.rules .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.rules .grid{grid-template-columns:1fr}}
+@media(max-width:760px){.states{grid-template-columns:1fr}}
 </style>
 <section class="band rules" id="pravidla">
   <div class="w">
-    <h2>Dva limity, které hlídáš u každého obchodu.</h2>
+    <h2>Čtyři čísla, která hlídáš u každého obchodu.</h2>
     <p class="lead">Fáze neměří jen zisk, ale hlavně řízení rizika. Oba limity proto vidíš na obrazovce neustále.</p>
     <div class="grid">
       <div class="rule"><div class="small">Denní ztráta</div><div class="big kc">max −5 %</div>
         <p>Měří se od <b>balance na začátku dne</b>, ne od začátku účtu. Každý den se počítá znovu.</p>
         <div class="meter"><div class="track"><i></i><i></i></div></div></div>
       <div class="rule"><div class="small">Celková ztráta</div><div class="big kc">max −10 %</div>
-        <p>Počítá se z <b>původní velikosti účtu</b>. Pod tuto hranici nesmíš spadnout nikdy. Hranice se neposouvá.</p>
+        <p>Počítá se z <b>původní velikosti účtu</b>. Pod tuto hranici nesmíš spadnout nikdy. Hranice se neposouvá.</p><small>U analytika se posune jen tehdy, když se mu účet zvětší o 25 %.</small>
         <div class="meter"><div class="track"><i></i><i></i></div></div></div>
+      <div class="rule"><div class="small">Zisk v challenge</div><div class="big kc">+10 %</div>
+        <p>Cíl <b>fáze 1</b>. Ve <b>fázi 2</b> stačí +5 %. Počítá se z původní velikosti účtu.</p>
+        <div class="meter"><div class="track goal"><i></i></div></div></div>
+      <div class="rule an5"><div class="small">Zisk analytika</div><div class="big kc">až 5 %</div>
+        <p>Tolik zisku ti odměníme <b>každých 14 dní</b>, už od 1 %. Počítá se z původní velikosti účtu.</p><small>Po navýšení účtu o 25 % se počítá z té nové.</small>
+        <div class="meter"><div class="track goal"><i></i></div></div></div>
     </div>
     <div class="states">
       <div class="rst" style="--c:var(--arena)"><b>V pořádku</b><span>Jsi v limitech.</span></div>
@@ -428,7 +454,7 @@ details p{color:var(--muted);padding:0 0 20px;max-width:64ch}
 details ul{color:var(--muted);margin:0;padding:0 0 20px 20px;max-width:64ch}details li+li{margin-top:6px}
 .ftab{overflow-x:auto;margin:0 0 16px}.ftab table{border-collapse:collapse;width:100%;min-width:460px;font-size:15px;font-variant-numeric:tabular-nums}
 .ftab th,.ftab td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-top:1px solid var(--line);color:var(--muted)}
-.ftab thead th,.ftab thead td{border-top:0;color:var(--text);font-weight:600}.ftab td:first-child{color:var(--text);font-weight:600}
+.ftab thead th,.ftab thead td{border-top:0;color:var(--text);font-weight:600}.ftab td:first-child{color:var(--text);font-weight:600}.ftab .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;background:var(--c)}
 @media(max-width:860px){.faqx .w>div:first-child{position:static}}
 </style>
 <section class="band faqx" id="faq">
@@ -448,7 +474,7 @@ details ul{color:var(--muted);margin:0;padding:0 0 20px 20px;max-width:64ch}deta
       <div class="fgroup" id="fq1">
         <h3 class="fg">Účet a nákup</h3>
         <details><summary>Co je v ceně účtu?</summary><p>Účet s fiktivními penězi, obě fáze, akademie, simulátor a nástroje pro analýzu grafu. Za účet platíš jednorázově, žádné předplatné.</p></details>
-        <details><summary>Kolik stojí účty a jak velké jsou?</summary><div class="ftab"><table><thead><tr><th>Účet</th><th>Cena s DPH</th><th>Velikost účtu</th><th>Max. odměna za měsíc</th></tr></thead><tbody><tr><td>Trial</td><td>490 Kč</td><td>50 000 Kč</td><td>až 5 125 Kč</td></tr><tr><td>Spark</td><td>1 790 Kč</td><td>200 000 Kč</td><td>až 20 500 Kč</td></tr><tr><td>Flame</td><td>3 490 Kč</td><td>400 000 Kč</td><td>až 41 000 Kč</td></tr><tr><td>Blaze</td><td>6 490 Kč</td><td>800 000 Kč</td><td>až 82 000 Kč</td></tr><tr><td>Inferno</td><td>13 990 Kč</td><td>2 000 000 Kč</td><td>až 205 000 Kč</td></tr><tr><td>Supernova</td><td>26 990 Kč</td><td>5 000 000 Kč</td><td>až 513 000 Kč</td></tr></tbody></table></div><p>Max. odměna předpokládá zisk 5 % v každém 14denním období a dodržení všech pravidel. Je to maximum, ne průměrný výdělek.</p></details>
+        <details><summary>Kolik stojí účty a jak velké jsou?</summary><div class="ftab"><table><thead><tr><th>Účet</th><th>Cena s DPH</th><th>Velikost účtu</th><th>Max. odměna za měsíc</th></tr></thead><tbody><tr><td><i class="d" style="--c:#33CCD9"></i>Trial</td><td>490 Kč</td><td>50 000 Kč</td><td>až 5 125 Kč</td></tr><tr><td><i class="d" style="--c:#FABF33"></i>Spark</td><td>1 790 Kč</td><td>200 000 Kč</td><td>až 20 500 Kč</td></tr><tr><td><i class="d" style="--c:#FA8026"></i>Flame</td><td>3 490 Kč</td><td>400 000 Kč</td><td>až 41 000 Kč</td></tr><tr><td><i class="d" style="--c:#E54040"></i>Blaze</td><td>6 490 Kč</td><td>800 000 Kč</td><td>až 82 000 Kč</td></tr><tr><td><i class="d" style="--c:#D93399"></i>Inferno</td><td>13 990 Kč</td><td>2 000 000 Kč</td><td>až 205 000 Kč</td></tr><tr><td><i class="d" style="--c:#8059F2"></i>Supernova</td><td>26 990 Kč</td><td>5 000 000 Kč</td><td>až 513 000 Kč</td></tr></tbody></table></div><p>Max. odměna předpokládá zisk 5 % v každém 14denním období a dodržení všech pravidel. Je to maximum, ne průměrný výdělek.</p></details>
         <details><summary>Jaký účet si mám vybrat?</summary><p>Pravidla jsou u všech stejná, liší se jen částky. Větší účet znamená vyšší možné odměny, ale i vyšší cenu. Pokud začínáš, vezmi menší účet a vyzkoušej si fáze. Kdo si věří, jde rovnou na Inferno nebo Supernovu.</p></details>
         <details><summary>Jak zaplatím?</summary><p>Kartou přes platební bránu. Ceny jsou s DPH.</p></details>
         <details><summary>Dostanu cenu účtu zpátky?</summary><p>Ano, když se staneš analytikem. Cenu ti vrátíme celou s první odměnou. Když fáze nesplníš, cena se nevrací, ale do 7 dní můžeš koupit nový účet o 15 % levněji.</p></details>
@@ -527,7 +553,7 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 @media(max-width:600px){footer .w{grid-template-columns:1fr}footer nav{justify-content:flex-start}}
 </style>
 <section class="band finalx">
-  <h2>Vyber si účet a začni první fází.</h2>
+  <h2>Vyber si účet a začni svoji challenge.</h2>
   <p>Šest velikostí, stejná pravidla. Cenu účtu ti vrátíme s první odměnou.</p>
   <div class="ctas"><a class="b b-ink" href="#urovne">Vybrat účet</a><a class="b b-ghost" href="#cesta">Jak to funguje</a></div>
 </section>
@@ -541,19 +567,19 @@ footer .legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:20px
 
 <script>
 {
-const T=[{n:'Trial',p:490,a:5e4,m:5125,img:''},{n:'Spark',p:1790,a:2e5,m:20500,img:''},{n:'Flame',p:3490,a:4e5,m:41000,img:''},{n:'Blaze',p:6490,a:8e5,m:82000,img:'skokan'},{n:'Inferno',p:13990,a:2e6,m:205000,img:''},{n:'Supernova',p:26990,a:5e6,m:513000,img:'bohac'}];
+const T=[{n:'Trial',c:'#33CCD9',p:490,a:5e4,m:5125,img:''},{n:'Spark',c:'#FABF33',p:1790,a:2e5,m:20500,img:''},{n:'Flame',c:'#FA8026',p:3490,a:4e5,m:41000,img:''},{n:'Blaze',c:'#E54040',p:6490,a:8e5,m:82000,img:'skokan'},{n:'Inferno',c:'#D93399',p:13990,a:2e6,m:205000,img:''},{n:'Supernova',c:'#8059F2',p:26990,a:5e6,m:513000,img:'bohac'}];
 const nf=new Intl.NumberFormat('cs-CZ');
 const kc=n=>nf.format(Math.round(n))+'\u00a0Kč';
 const $=s=>document.querySelector(s);
 let cur=3;
 function renderTiers(){
-  $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}${t.img?' has-masc':''}" data-i="${i}">
-  ${t.img?`<img class="masc masc--${t.img}" src="assets/img/mascot-${t.img}.webp" alt="" width="318" height="360" decoding="async">`:''}${i===3?'<span class="tag">★ Nejkupovanější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
+  $('#tgrid').innerHTML=T.map((t,i)=>`<div class="tier${i===cur?' sel':''}${i===3?' hot':''}" style="--c:${t.c}" data-i="${i}">
+  ${t.img?`<img class="masc masc--${t.img}" src="assets/img/mascot-${t.img}.webp" alt="" width="318" height="360" decoding="async">`:''}${i===3?'<span class="tag">★ Nejoblíbenější</span>':''}<h3>${t.n}</h3><div class="bal">Balance<b>${kc(t.a)}</b></div>
   <div class="max">Max. odměna za měsíc<b>až ${kc(t.m)}</b></div>
-  <dl><div><dt>Cíl fáze 1</dt><dd>+10 % zisk</dd></div><div><dt>Cíl fáze 2</dt><dd>+5 % zisk</dd></div>
+  <dl><div><dt>Challenge<small>fáze 1</small></dt><dd>+10 % zisk</dd></div><div><dt>Challenge<small>fáze 2</small></dt><dd>+5 % zisk</dd></div>
   <div><dt>Denní limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−5 %</dd></div><div><dt>Celkový limit ztráty<small>fáze 1, 2 i analytik</small></dt><dd>−10 %</dd></div>
-  <div><dt>Odměna od zisku<small>analytik, za 14 dní</small></dt><dd>od 1 %</dd></div><div><dt>Tvůj podíl ze zisku</dt><dd>90 %</dd></div><div><dt>Akademie a simulátor</dt><dd>zdarma</dd></div></dl>
-  <a class="b b-arena" href="#top">${kc(t.p)}</a></div>`).join('');
+  <div><dt>Odměna při zisku<small>každých 14 dní</small></dt><dd>1 % a více</dd></div><div><dt>Tvůj podíl ze zisku</dt><dd>90 %</dd></div><div><dt>Akademie a simulátor</dt><dd>zdarma</dd></div></dl>
+  <div class="price"><a class="b b-arena" href="#top">${kc(t.p)}</a></div></div>`).join('');
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){cur=+b.dataset.i;renderTiers()}});
 $('#gbars').innerHTML=[100,125,150,175,200].map(v=>`<div style="height:${v/2}%"><span>${v} %</span></div>`).join('');
@@ -597,7 +623,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 .rv .step:not(.in) .candle::before,.rv .step:not(.in) .candle::after{opacity:0}
 .s1 .candle{transition-delay:.05s}.s2 .candle{transition-delay:.18s}.s3 .candle{transition-delay:.31s}.s4 .candle{transition-delay:.44s}
 .s4 .candle{animation:glow 3.2s ease-in-out 1.6s infinite}
-@keyframes glow{50%{box-shadow:0 0 70px rgba(126,240,248,.6),inset -6px 0 0 rgba(4,32,45,.18)}}
+@keyframes glow{50%{box-shadow:0 0 70px rgba(245,196,66,.55),inset -6px 0 0 rgba(4,32,45,.18)}}
 .rise::before{background:linear-gradient(90deg,transparent,var(--line),transparent)}
 
 /* how-to list as a timeline */
@@ -616,6 +642,7 @@ h3{font-weight:700;letter-spacing:-.01em}
 .meter .track{position:relative;background:rgba(255,255,255,.06);display:block!important;height:8px}
 .meter .track i{position:absolute;top:0;bottom:0;transition:transform 1.4s var(--ease) .3s;transform-origin:0 50%}
 .meter .track i:first-child{left:0;width:75%}.meter .track i:last-child{left:75%;width:25%;transition-delay:1.2s}
+.meter .track.goal i:first-child{left:0;width:100%;background:var(--arena)}.meter .track.goal::after{content:none}.an5 .meter .track.goal i:first-child{background:#F5C442}
 .rv .rule:not(.in) .meter .track i{transform:scaleX(0)}
 .gbars div{transform-origin:50% 100%;transition:transform 1s var(--ease);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
 .gbars div:nth-child(2){transition-delay:.1s}.gbars div:nth-child(3){transition-delay:.2s}.gbars div:nth-child(4){transition-delay:.3s}.gbars div:nth-child(5){transition-delay:.4s}
@@ -624,9 +651,8 @@ h3{font-weight:700;letter-spacing:-.01em}
 
 /* tiers */
 .tier{border-radius:var(--r);background:linear-gradient(180deg,rgba(13,52,68,.7),rgba(3,22,31,.9))}
-.tier.sel{border-color:transparent;background:linear-gradient(180deg,rgba(13,52,68,.9),rgba(3,22,31,.95)) padding-box,conic-gradient(from var(--a,0deg),rgba(126,240,248,.15),var(--arena),rgba(126,240,248,.15) 40%,rgba(126,240,248,.15)) border-box;border:1px solid transparent;animation:spin 6s linear infinite}
-@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes spin{to{--a:360deg}}
+.tier.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 24px 60px -20px color-mix(in srgb,var(--c) 55%,transparent)}
+.tier.hot{background:linear-gradient(180deg,#14506A,#051C29);border-color:#FF7340}.tier.hot.sel{box-shadow:0 0 0 1px #FF7340,0 24px 60px -16px rgba(255,115,64,.5)}
 .tier dl div{border-top-color:var(--line2)}
 
 /* buttons: sheen + press */
