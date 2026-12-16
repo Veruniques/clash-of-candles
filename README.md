@@ -26,7 +26,7 @@ Lokální náhled: `python3 -m http.server` v kořeni repa a otevřít `http://l
 4. **Obchod** (`#obchod`) — Breakout, nebo breakdown? + 4 kroky obchodu.
 5. **Přehled ve hře** (`#hra`) — screenshoty Přehled / Výběr účtu.
 6. **Pravidla** (`#pravidla`) — denní a celkový limit, stavy V pořádku / Pozor / Porušení, minima.
-7. **Akademie** (`#akademie`) — zdarma ke každému účtu: formace, úrovně, řízení rizika, simulátor.
+7. **Akademie** (`#akademie`) — zdarma ke každému účtu: šest modulů podle appky (Start, Hra, Znalosti, Psychologie, Strategie, Sláva) a simulátor.
 8. **FAQ** (`#faq`) — 46 otázek v 6 tématech podle dokumentu „FAQ pro web“ (14. 12. 2026), přepínání témat tlačítky. Otázka o ligách vynechaná, ligy ve hře nejsou. Pak **závěrečné CTA** a patička.
 
 Pozn.: sekce o coins, srdíčkách, ligách, arénách a rankách z dřívějších verzí na webu už nejsou.
